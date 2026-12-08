@@ -35,11 +35,19 @@ MIN_REAL_RESERVE = 25 * SOL // 10    # real SOL in the curve at entry
 MIN_TRADES = 30
 MIN_BUYERS = 10
 MAX_AGE_SLOTS = 9_000         # ignore coins older than ~1h
-HARD_STOP = 0.88              # exit at -12% vs cost
-TRAIL_DROP = 0.15             # exit 20% below the best mark once in profit
+HARD_STOP = 0.88              # exit at -12% vs cost (a -8% stop scored
+                              # -0.066 SOL: it cut recoveries, not just losers)
+TRAIL_DROP = 0.15             # exit 15% below the best mark once in profit:
+                              # a 20% trail gave back most dev gains
+                              # (-0.57 SOL, 10% drawdown vs +0.216 / 3.1%),
+                              # 10% and 13% also scored below 15%
 TRAIL_ARM = 1.10              # trailing stop arms after +10%
 TAKE_PROFIT = 1.50
-TIME_LIMIT_SLOTS = 900        # ~6 minutes
+TIME_LIMIT_SLOTS = 1500       # ~10 minutes: pullback bounces take longer
+                              # than the old ~6m cap allowed. Dev sweep:
+                              # 600 +0.181, 900 +0.216, 1200 +0.229,
+                              # 1500 +0.244, 1800 +0.244 SOL (same PnL,
+                              # so keep the shorter cap and free slots)
 PROBE_HOLD_SLOTS = 600
 PROBE_TARGET = 21             # distinct coins to round-trip, with margin
 WINDOW_SLOTS = 54_000         # 6h at ~0.4s/slot, for probe pacing only
